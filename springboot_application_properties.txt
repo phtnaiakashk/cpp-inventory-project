@@ -1,0 +1,50 @@
+# Spring Boot Application Properties Template
+# Save this as src/main/resources/application.properties in your Spring Boot project
+
+# Application Name
+spring.application.name=inventory-management
+
+# Server Port
+server.port=8080
+
+# Database Configuration (H2 - for development/testing)
+spring.datasource.url=jdbc:h2:mem:inventorydb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# JPA/Hibernate Configuration
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Logging
+logging.level.root=INFO
+logging.level.com.inventory=DEBUG
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
+
+# Jackson JSON Configuration
+spring.jackson.serialization.indent-output=true
+spring.jackson.default-property-inclusion=non_null
+
+# Error Handling
+server.error.include-message=always
+server.error.include-binding-errors=always
+server.error.include-stacktrace=on_param
+server.error.include-exception=false
+
+# ===================================================
+# PostgreSQL Configuration (for production)
+# Comment out H2 configuration above and use this:
+# ===================================================
+# spring.datasource.url=jdbc:postgresql://localhost:5432/inventorydb
+# spring.datasource.username=postgres
+# spring.datasource.password=yourpassword
+# spring.datasource.driver-class-name=org.postgresql.Driver
+# spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+# spring.jpa.hibernate.ddl-auto=update
+

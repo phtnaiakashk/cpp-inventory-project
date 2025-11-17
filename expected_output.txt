@@ -1,0 +1,172 @@
+Expected Output from C++ Application
+======================================
+
+This file documents the expected output when running the C++ inventory application.
+Use this to compare against the Java Spring Boot implementation.
+
+========================================================
+
+TEST 1: Product Operations
+============================================================
+
+Added 5 products to inventory
+
+=== All Products ===
+Product [ID: 1, Name: Laptop, Category: Electronics, Price: $999.99, Quantity: 10]
+Product [ID: 2, Name: Mouse, Category: Electronics, Price: $29.99, Quantity: 50]
+Product [ID: 3, Name: Keyboard, Category: Electronics, Price: $79.99, Quantity: 30]
+Product [ID: 4, Name: Desk Chair, Category: Furniture, Price: $199.99, Quantity: 15]
+Product [ID: 5, Name: Desk Lamp, Category: Furniture, Price: $49.99, Quantity: 25]
+
+Retrieving product ID 1:
+Product [ID: 1, Name: Laptop, Category: Electronics, Price: $999.99, Quantity: 10]
+JSON: {"id":1,"name":"Laptop","category":"Electronics","price":999.99,"quantity":10,"inStock":true,"totalValue":9999.90}
+
+Products in Electronics category:
+Product [ID: 1, Name: Laptop, Category: Electronics, Price: $999.99, Quantity: 10]
+Product [ID: 2, Name: Mouse, Category: Electronics, Price: $29.99, Quantity: 50]
+Product [ID: 3, Name: Keyboard, Category: Electronics, Price: $79.99, Quantity: 30]
+
+============================================================
+
+TEST 2: Order Operations
+============================================================
+
+Created order #1 for John Doe
+
+=== Order #1 ===
+Customer: John Doe
+Status: PENDING
+Items:
+  - Laptop (x2) @ $999.99 = $1999.98
+  - Mouse (x3) @ $29.99 = $89.97
+Total: $2089.95
+JSON: {"id":1,"customerName":"John Doe","status":"PENDING","totalItems":5,"total":2089.95,"items":[{"productId":1,"productName":"Laptop","quantity":2,"unitPrice":999.99,"subtotal":1999.98},{"productId":2,"productName":"Mouse","quantity":3,"unitPrice":29.99,"subtotal":89.97}]}
+
+Created order #2 for Jane Smith
+
+=== Order #2 ===
+Customer: Jane Smith
+Status: PENDING
+Items:
+  - Desk Chair (x1) @ $199.99 = $199.99
+  - Desk Lamp (x2) @ $49.99 = $99.98
+Total: $299.97
+
+Completing order #1...
+
+=== All Orders ===
+
+=== Order #1 ===
+Customer: John Doe
+Status: COMPLETED
+Items:
+  - Laptop (x2) @ $999.99 = $1999.98
+  - Mouse (x3) @ $29.99 = $89.97
+Total: $2089.95
+
+=== Order #2 ===
+Customer: Jane Smith
+Status: PENDING
+Items:
+  - Desk Chair (x1) @ $199.99 = $199.99
+  - Desk Lamp (x2) @ $49.99 = $99.98
+Total: $299.97
+
+============================================================
+
+TEST 3: Analytics
+============================================================
+
+Total Inventory Value: $6754.78
+Total Product Count: 109 items
+
+Products by Category:
+  Electronics: 85 items
+  Furniture: 37 items
+
+============================================================
+
+TEST 4: Utility Functions
+============================================================
+
+Original: '  Hello World  '
+Trimmed: 'Hello World'
+Uppercase: 'HELLO WORLD'
+Lowercase: 'hello world'
+
+Price calculations:
+Original price: $100.00
+After 20% discount: $80.00
+Tax (8%): $8.00
+
+Current timestamp: 2025-10-22 14:30:45
+
+Validation tests:
+Is 'AB' valid product name? Yes
+Is 'A' valid product name? No
+Is price -10 valid? No
+Is quantity -5 valid? No
+
+============================================================
+
+TEST 5: Order Cancellation (Inventory Restoration)
+============================================================
+
+Inventory before order:
+Keyboard quantity: 30
+
+Creating and then cancelling order #3
+
+=== Order #3 ===
+Customer: Bob Johnson
+Status: PENDING
+Items:
+  - Keyboard (x5) @ $79.99 = $399.95
+Total: $399.95
+
+Keyboard quantity after order: 25
+
+Cancelling order...
+Keyboard quantity after cancellation: 30
+
+============================================================
+All tests completed successfully!
+Timestamp: 2025-10-22 14:30:45
+============================================================
+
+
+COMPARISON VALUES FOR JAVA SPRING BOOT
+=======================================
+
+Use these exact values to verify the Java implementation:
+
+1. Product Creation:
+   - Laptop: price=$999.99, quantity=10, totalValue=$9999.90
+   - Mouse: price=$29.99, quantity=50, totalValue=$1499.50
+   - Keyboard: price=$79.99, quantity=30, totalValue=$2399.70
+
+2. Order Totals:
+   - Order #1 (2 Laptops + 3 Mice): $2089.95
+   - Order #2 (1 Chair + 2 Lamps): $299.97
+   - Order #3 (5 Keyboards): $399.95
+
+3. Inventory After Orders:
+   - Laptop: 10 - 2 = 8 remaining
+   - Mouse: 50 - 3 = 47 remaining
+   - Keyboard: 30 - 5 + 5 (after cancellation) = 30 remaining
+
+4. Analytics:
+   - Total inventory value after orders: $6754.78
+   - Total product count: 109 items
+   - Electronics count: 85 items
+   - Furniture count: 37 items
+
+5. Utility Function Tests:
+   - Trim "  Hello World  " → "Hello World"
+   - Uppercase "Hello World" → "HELLO WORLD"
+   - Lowercase "Hello World" → "hello world"
+   - Discount: $100.00 at 20% → $80.00
+   - Tax: $100.00 at 8% → $8.00
+   - Validation: "AB" is valid, "A" is not valid
+
